@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Шамиль Шамилов | Повар</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: #1a1a1a; color: #fff; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .section { margin-bottom: 60px; }
+        .section-title { font-size: clamp(1.8rem, 5vw, 2.5rem); font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 40px; position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: #ffd700; margin: 15px auto 0; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .about-photo { text-align: center; }
+        .profile-photo { width: 100%; max-width: 280px; height: auto; aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; border: 4px solid #ffd700; transition: 0.3s; }
+        .profile-photo:hover { transform: scale(1.02); box-shadow: 0 25px 40px rgba(255,215,0,0.2); }
+        .about-text p { margin-bottom: 15px; color: #ddd; }
+        .info-item { display: flex; align-items: center; margin-bottom: 15px; flex-wrap: wrap; }
+        .info-item i { width: 30px; color: #ffd700; font-size: 1.2rem; }
+        .experience-card { background: #2a2a2a; border-radius: 15px; padding: 25px; margin-bottom: 20px; transition: 0.3s; border-left: 4px solid #ffd700; }
+        .experience-card:hover { transform: translateX(10px); background: #333; }
+        .exp-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 5px; }
+        .exp-place { color: #ffd700; margin-bottom: 10px; }
+        .exp-duration { font-size: 0.85rem; color: #aaa; margin-bottom: 10px; font-style: italic; }
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .skill-tag { background: #2a2a2a; padding: 8px 20px; border-radius: 25px; font-size: 0.9rem; transition: 0.3s; }
+        .skill-tag:hover { background: #ffd700; color: #1a1a1a; transform: scale(1.05); }
+        .education-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .edu-card { background: #2a2a2a; border-radius: 15px; padding: 25px; text-align: center; }
+        .edu-card i { font-size: 2rem; color: #ffd700; margin-bottom: 15px; }
+        .cert-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .cert-card { background: #2a2a2a; border-radius: 15px; padding: 20px 30px; text-align: center; min-width: 200px; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; text-align: center; }
+        .contact-card { background: #2a2a2a; border-radius: 15px; padding: 30px; transition: 0.3s; text-decoration: none; color: #fff; }
+        .contact-card:hover { transform: translateY(-5px); background: #ffd700; color: #1a1a1a; }
+        .contact-card i { font-size: 2rem; margin-bottom: 10px; }
+        .footer { background: #0a0a0a; text-align: center; padding: 30px; color: #888; font-size: 0.9rem; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-name { text-align: center; margin-bottom: 40px; animation: fadeInUp 0.8s ease; }
+        .hero-name h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-family: 'Playfair Display', serif; background: linear-gradient(135deg, #ffd700, #ff8c00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-name p { font-size: clamp(1rem, 3vw, 1.3rem); color: #ffd700; margin-top: 10px; }
+        @media (max-width: 992px) { .container { padding: 40px 20px; } .profile-photo { max-width: 240px; } }
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; gap: 25px; }
+            .about-photo { order: -1; }
+            .profile-photo { max-width: 200px; }
+            .about-text { text-align: center; }
+            .info-item { justify-content: center; }
+            .skills-grid { gap: 10px; }
+            .skill-tag { padding: 6px 15px; font-size: 0.8rem; }
+            .education-grid { grid-template-columns: 1fr; }
+            .cert-grid { flex-direction: column; align-items: center; }
+            .cert-card { width: 100%; max-width: 280px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .section { margin-bottom: 40px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 30px 15px; }
+            .profile-photo { max-width: 160px; }
+            .experience-card { padding: 15px; }
+            .exp-title { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Имя и специализация в блоке обо мне -->
+    <div class="hero-name">
+        <h1>Шамиль Шамилов</h1>
+        <p>Повар / Су-шеф</p>
+    </div>
+
+    <section class="section">
+        <h2 class="section-title">Обо мне</h2>
+        <div class="about-grid">
+            <div class="about-photo">
+                <img src="chef.jpg" alt="Шамиль Шамилов" class="profile-photo" onerror="this.src='https://placehold.co/280x280/2a2a2a/ffd700?text=Photo'">
+            </div>
+            <div class="about-text">
+                <p>Опытный повар с многолетней практикой в ресторанах высокого уровня и на промышленных объектах. Специализируюсь на фьюжн-кухне, массовом питании и управлении большими коллективами.</p>
+                <div class="info-item"><i class="fas fa-calendar-alt"></i> <span>Дата рождения: 07.02.1992 | Г.Баку, Азербайджан</span></div>
+                <div class="info-item"><i class="fas fa-map-marker-alt"></i> <span>Гражданство: РФ</span></div>
+                <div class="info-item"><i class="fas fa-id-card"></i> <span>Медицинская книжка: ✅</span></div>
+                <p>Умею разбираться в качестве продуктов, готовить блюда высокой кухни, распределять и координировать работу команды. Обладаю высокой ответственностью и вниманием к деталям.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Опыт работы</h2>
+
+        <div class="experience-card">
+            <div class="exp-title">Су-шеф</div>
+            <div class="exp-place">BP (British Petroleum) | г.Баку. Каспийское море, буровая платформа</div>
+            <div class="exp-duration">2017-2021 года</div>
+            <p>Полное обеспечение питанием персонала буровой платформы — 150 человек. Контроль качества продуктов, составление меню с учётом сменного графика, управление бригадой поваров, соблюдение санитарных норм на изолированном объекте.</p>
+        </div>
+
+        <div class="experience-card">
+            <div class="exp-title">Су-шеф</div>
+            <div class="exp-place">Ресторан Фьюжн</div>
+            <p>Контроль качества блюд, управление бригадой поваров, разработка меню, закупка продуктов.</p>
+        </div>
+        <div class="experience-card">
+            <div class="exp-title">Су-шеф</div>
+            <div class="exp-place">Ресторан Мясо & Рыба</div>
+            <p>Организация работы кухни, контроль технологических процессов, обучение персонала.</p>
+        </div>
+        <div class="experience-card">
+            <div class="exp-title">Шеф-повар / Преподаватель</div>
+            <div class="exp-place">Кулинарная студия CULINARIUM</div>
+            <div class="exp-duration">2025-2026 года</div>
+            <p>Проведение мастер-классов, выездные мероприятия, кулинарные курсы.</p>
+        </div>
+        <div class="experience-card">
+            <div class="exp-title">Частный повар</div>
+            <div class="exp-place">Кейтеринг | Частные мероприятия</div>
+            <p>Полный цикл организации питания на мероприятиях: от составления меню до сервировки.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Образование</h2>
+        <div class="education-grid">
+            <div class="edu-card">
+                <i class="fas fa-university"></i>
+                <h3>Туризм и менеджмент</h3>
+                <p>Факультет</p>
+                <p>2015-2016</p>
+            </div>
+            <div class="edu-card">
+                <i class="fas fa-utensils"></i>
+                <h3>Кулинарный факультет</h3>
+                <p>Повар</p>
+                <p>2015-2016</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Курсы и сертификаты</h2>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <i class="fas fa-certificate"></i>
+                <h3>Fast Food</h3>
+                <p>Профессиональный курс</p>
+                <p>2 месяца, 2015</p>
+                <small>United Nations Development Programme</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Профессиональные навыки</h2>
+        <div class="skills-grid">
+            <span class="skill-tag">Контроль качества</span>
+            <span class="skill-tag">Приготовление блюд</span>
+            <span class="skill-tag">Управление командой</span>
+            <span class="skill-tag">Разработка меню</span>
+            <span class="skill-tag">Координация работы</span>
+            <span class="skill-tag">Ответственность</span>
+            <span class="skill-tag">Microsoft Office</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">CSS</span>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contact-grid">
+            <a href="mailto:shamil.shamilov.1992@bk.ru" class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>shamil.shamilov.1992@bk.ru</p>
+            </a>
+            <a href="#" class="contact-card">
+                <i class="fab fa-telegram"></i>
+                <h3>Telegram</h3>
+                <p>@Musashi47</p>
+            </a>
+        </div>
+    </section>
+</div>
+
+<footer class="footer">
+    <p>© 2026 Шамиль Шамилов | Повар | Все права защищены</p>
+</footer>
+
+</body>
+</html>
